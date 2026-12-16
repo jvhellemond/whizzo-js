@@ -54,6 +54,10 @@ const getPaths = async function*(sourceDir, pattern, destDir, destExt, exclude=[
 const getContent = async path => {
 	const commonPath = join(CONTENT_DIR, "./_common.yaml");
 	const contentPath = rewritePath(path, TEMPLATES_DIR, CONTENT_DIR, ".yaml");
+
+	console.log(commonPath, await exists(commonPath));
+	console.log(contentPath, await exists(commonPath));
+
 	if(await exists(contentPath)) {
 		(await exists(commonPath)) && (contentCache._common ??= parseYAML(await Deno.readTextFile(commonPath)));
 		return {...contentCache._common, ...parseYAML(await Deno.readTextFile(contentPath))};
@@ -154,7 +158,7 @@ if(import.meta.main) {
 		await time("Empty output folder", () => emptyDir(PUBLIC_DIR)),
 		await Promise.all([
 			time("Build script assets", buildScriptAssets),
-			time("Build style assets",  buildStyleAssets)
+			time("Build style assets", buildStyleAssets)
 		]),
 		await Promise.all([
 			time("Copy assets", copyAssets),
