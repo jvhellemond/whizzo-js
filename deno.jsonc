@@ -1,8 +1,9 @@
 {
+	"lock": false,
 	"lint": {
 		"rules": {
 			"tags": ["recommended"],
 			"include": ["camelcase", "no-undef"]
-    }
+		}
 	}
 }

@@ -1,4 +1,4 @@
-import formats from "./format.js";
+import {toLocaleDateString, toLocaleNumberString, toLocaleTimeString} from "./format.js";
 
 // Prototype extension to make XPathResult iterable:
 // Source: https://www.anycodings.com/1questions/1320706/how-to-use-arrayfrom-with-a-xpathresult
@@ -88,9 +88,9 @@ const filters = {
 	matches:    (value, pattern) => RegExp(pattern).test(value),
 	replace:    (value, a, b, regExp=false) => value.replace(regExp ? RegExp(a) : a, b),
 
-	formatNumber: (value, format="integer") => Number(value).toLocaleString(window.locale, formats.number[format]),
-	formatDate:   (value, format="short")   => new Date(value).toLocaleDateString(window.locale, formats.date[format]),
-	formatTime:   (value, format="short")   => new Date(value).toLocaleTimeString(window.locale, formats.time[format]),
+	formatNumber: (value, format="integer") => toLocaleNumberString(Number(value), format),
+	formatDate:   (value, format="short")   => toLocaleDateString(new Date(value), format),
+	formatTime:   (value, format="short")   => toLocaleTimeString(new Date(value), format),
 
 	toDisplayName: (value, type) => new Intl.DisplayNames(window.locale, {type}).of(value),
 

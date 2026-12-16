@@ -1,5 +1,3 @@
-/* global Deno */
-
 import vento from "npm:ventojs@2.3.1";
 
 import {toLocaleDateString, toLocaleNumberString, toLocaleTimeString} from "./format.js";
