@@ -22,9 +22,6 @@ const TEMPLATES_DIR = Deno.env.get("TEMPLATES_DIR") ?? "./templates";
 const CONTENT_DIR =   Deno.env.get("CONTENT_DIR")   ?? "./content";
 const INCLUDES_DIR =  Deno.env.get("INCLUDES_DIR");
 
-// @debug:
-console.log(Deno.env.toObject());
-
 const contentCache = {};
 
 const bundleOptions = {
