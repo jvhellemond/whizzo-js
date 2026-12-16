@@ -22,6 +22,9 @@ const TEMPLATES_DIR = Deno.env.get("TEMPLATES_DIR") ?? "./templates";
 const CONTENT_DIR =   Deno.env.get("CONTENT_DIR")   ?? "./content";
 const INCLUDES_DIR =  Deno.env.get("INCLUDES_DIR");
 
+// @debug:
+console.log(Deno.env.toObject());
+
 const contentCache = {};
 
 const bundleOptions = {
@@ -54,10 +57,6 @@ const getPaths = async function*(sourceDir, pattern, destDir, destExt, exclude=[
 const getContent = async path => {
 	const commonPath = join(CONTENT_DIR, "./_common.yaml");
 	const contentPath = rewritePath(path, TEMPLATES_DIR, CONTENT_DIR, ".yaml");
-
-	console.log(commonPath, await exists(commonPath));
-	console.log(contentPath, await exists(commonPath));
-
 	if(await exists(contentPath)) {
 		(await exists(commonPath)) && (contentCache._common ??= parseYAML(await Deno.readTextFile(commonPath)));
 		return {...contentCache._common, ...parseYAML(await Deno.readTextFile(contentPath))};
