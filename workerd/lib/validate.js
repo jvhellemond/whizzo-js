@@ -1,4 +1,4 @@
-import {Schema} from "../../web/lib/validate.js";
+export {Schema, ValidationError} from "../../web/lib/validate.js";
 
 const	isArray =   value => Array.isArray(value);
 const	isObject =  value => value?.constructor === Object;
@@ -19,5 +19,3 @@ export default function (value, ruleset) {
 		throw error;
 	}
 }
-
-export * from "../../web/lib/validate.js";
