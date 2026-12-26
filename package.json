@@ -1,6 +1,6 @@
 {
-	"name": "whizzo-js",
+	"name":    "whizzo-js",
 	"version": "0.1.42",
-	"files": ["./workerd/**/*", "./web/lib/validate.js"],
+	"files":   ["./workerd/**/*", "./web/lib/validate.js"],
 	"exports": {"./validate": "./workerd/lib/validate.js"}
 }
