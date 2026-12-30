@@ -1,5 +1,3 @@
-
-
 // Well, actually... 🤓
 const pedantry = {
 	time: {
@@ -31,6 +29,8 @@ const toLocaleString = (value, format, locale=window.locale) => {
 	const pedantry = format.pedantry?.[locale];
 	return pedantry != null ? pedantry(output) : output;
 }
+
+export default formats;
 
 export function toLocaleNumberString(value, optionsOrKey, locale) {
 	return toLocaleString(value, formats.number[optionsOrKey] ?? optionsOrKey, locale);

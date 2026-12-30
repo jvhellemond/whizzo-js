@@ -1,7 +1,7 @@
-import {expandGlob}                from "jsr:@std/fs@1.0.23";
-import {dirname, parse}            from "jsr:@std/path@1.1.4";
-import {TextLineStream}            from "jsr:@std/streams@1.1.0";
-import {toCamelCase, toPascalCase} from "jsr:@std/text@1.0.18";
+import {expandGlob}                from "jsr:@std/fs@1.0.24";
+import {dirname, parse}            from "jsr:@std/path@1.1.6";
+import {TextLineStream}            from "jsr:@std/streams@1.2.0";
+import {toCamelCase, toPascalCase} from "jsr:@std/text@1.1.0";
 
 const getPaths = async function*(sourceDir, pattern, exclude=true) {
 	const options = {

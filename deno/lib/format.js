@@ -4,7 +4,7 @@ const LOCALE = Deno.env.get("LOCALE");
 const pedantry = {
 	time: {
 		"fr-FR": value => value.replace(":", "h"), // See https://en.wikipedia.org/wiki/Date_and_time_notation_in_France 🥖
-		"nl-NL": value => value.replace(":", ".") // See https://onzetaal.nl/taalloket/tijden-noteren
+		"nl-NL": value => value.replace(":", ".")  // See https://onzetaal.nl/taalloket/tijden-noteren
 	}
 };
 

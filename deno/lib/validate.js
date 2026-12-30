@@ -1,4 +1,4 @@
-import {validator} from "jsr:@hono/hono@^4/validator";
+import {validator} from "jsr:@hono/hono@5.0.6/validator";
 
 import {Schema} from "../../web/lib/validate.js";
 
@@ -22,4 +22,5 @@ export default function (key, ruleset) {
 	});
 }
 
-export * from "../../web/lib/validate.js";
+export {Schema};
+export {ValidationError} from "../../web/lib/validate.js";

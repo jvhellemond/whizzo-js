@@ -1,20 +1,20 @@
 import * as colors                                  from "jsr:@std/fmt@1.0.10/colors";
-import {basename, dirname, extname, join, relative} from "jsr:@std/path@1.1.4";
-import {exists, emptyDir, expandGlob}               from "jsr:@std/fs@1.0.23";
-import {encodeHex}                                  from "jsr:@std/encoding@1.0.10";
-import {parse as parseYAML}                         from "jsr:@std/yaml@1.1.0";
+import {basename, dirname, extname, join, relative} from "jsr:@std/path@1.1.6";
+import {exists, emptyDir, expandGlob}               from "jsr:@std/fs@1.0.24";
+import {encodeHex}                                  from "jsr:@std/encoding@1.0.11";
+import {parse as parseYAML}                         from "jsr:@std/yaml@1.3.0";
 
-import {minify as htmlmin} from "npm:html-minifier@4.0.0";
+import {minify as htmlmin} from "npm:html-minifier@5.6.4";
 
 // PostCSS and plugins:
-import postcss             from "npm:postcss@8.5.14";
-import postcssAutoprefixer from "npm:autoprefixer@10.5.0";
-import postcssImport       from "npm:postcss-import@16.1.1";
+import postcss             from "npm:postcss@8.5.35";
+import postcssAutoprefixer from "npm:autoprefixer@10.7.1";
+import postcssImport       from "npm:postcss-import@17.0.1";
 import postcssInlineSvg    from "npm:postcss-inline-svg@6.0.0";
 import postcssFluidLength  from "npm:postcss-fluid-length@0.1.4";
 import postcssMinify       from "npm:postcss-minify@1.2.0";
 
-import template from "./lib/template.js";
+import vento from "./lib/template.js";
 
 const PUBLIC_DIR =    Deno.env.get("PUBLIC_DIR")    ?? "./public";
 const ASSETS_DIR =    Deno.env.get("ASSETS_DIR")    ?? "./assets";
@@ -52,7 +52,7 @@ const getPaths = async function*(sourceDir, pattern, destDir, destExt, exclude=[
 };
 
 const getContent = async path => {
-	const commonPath = join(CONTENT_DIR, "./_common.yaml");
+	const commonPath = `${CONTENT_DIR}/_common.yaml`;
 	const contentPath = rewritePath(path, TEMPLATES_DIR, CONTENT_DIR, ".yaml");
 	if(await exists(contentPath)) {
 		(await exists(commonPath)) && (contentCache._common ??= parseYAML(await Deno.readTextFile(commonPath)));
@@ -68,7 +68,7 @@ const getFingerprint = async content => {
 
 // Build bundled, minified and fingerprinted JavaScript assets and their sourcemaps:
 const buildScriptAssets = async () => {
-	const paths = getPaths(ASSETS_DIR, "script/**/bundle.js", join(PUBLIC_DIR, "assets"), ".__fingerprint__.min.js");
+	const paths = getPaths(ASSETS_DIR, "script/**/bundle.js", `${PUBLIC_DIR}/assets`, ".__fingerprint__.min.js");
 	for await (const [sourcePath, destPath] of paths) {
 		console.log(` ${colors.dim("├─")} ${colors.blue(sourcePath)}`);
 		const result = await Deno.bundle({entrypoints: [sourcePath], outputPath: destPath, ...bundleOptions});
@@ -83,7 +83,7 @@ const buildScriptAssets = async () => {
 
 // Build bundled, minified and fingerprinted CSS assets and their sourcemaps:
 const buildStyleAssets = async () => {
-	const paths = getPaths(ASSETS_DIR, "styles/**/bundle.css", join(PUBLIC_DIR, "assets"), ".__fingerprint__.min.css");
+	const paths = getPaths(ASSETS_DIR, "styles/**/bundle.css", `${PUBLIC_DIR}/assets`, ".__fingerprint__.min.css");
 	for await (const [sourcePath, destPath] of paths) {
 		console.log(` ${colors.dim("├─")} ${colors.blue(sourcePath)}`);
 		const content = await Deno.readTextFile(sourcePath);
@@ -98,7 +98,7 @@ const buildStyleAssets = async () => {
 
 // Copy other assets:
 const copyAssets = async () => {
-	const paths = getPaths(ASSETS_DIR, "{data,fonts,images,templates}/**/*", join(PUBLIC_DIR, "assets"));
+	const paths = getPaths(ASSETS_DIR, "{data,fonts,images,templates}/**/*", `${PUBLIC_DIR}/assets`);
 	for await (const [sourcePath, destPath] of paths) {
 		console.log(` ${colors.dim("├─")} ${colors.blue(sourcePath)}`);
 		await Deno.mkdir(dirname(destPath), {recursive: true});
@@ -127,7 +127,7 @@ const renderTemplates = async () => {
 	for await (const [sourcePath, destPath] of paths) {
 		console.log(` ${colors.dim("├─")} ${colors.blue(sourcePath)}`);
 		const context = {env: Deno.env.toObject(), _: await getContent(sourcePath)};
-		const content = `${htmlmin((await template.run(sourcePath, context)).content, htmlminOptions)}\n`;
+		const content = `${await htmlmin((await vento.run(sourcePath, context)).content, htmlminOptions)}\n`;
 		await Deno.mkdir(dirname(destPath), {recursive: true});
 		Deno.writeTextFile(destPath, content, {create: true});
 	}
@@ -135,7 +135,7 @@ const renderTemplates = async () => {
 
 if(import.meta.main) {
 
-	template.filters.resolvePath = async (glob, root=PUBLIC_DIR) => {
+	vento.filters.resolvePath = async (glob, root=PUBLIC_DIR) => {
 		const entry = await expandGlob(glob, {root, includeDirs: false}).next();
 		if(entry.value != null) {
 			return `/${relative(root, entry.value.path)}`;

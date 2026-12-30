@@ -1,8 +1,9 @@
-import vento from "npm:ventojs@2.3.1";
+import vento from "npm:ventojs@2.4.2";
 
 import {toLocaleDateString, toLocaleNumberString, toLocaleTimeString} from "./format.js";
 
-const LOCALE = Deno.env.get("LOCALE");
+const LOCALE =        Deno.env.get("LOCALE");
+const TEMPLATES_DIR = Deno.env.get("TEMPLATES_DIR") ?? "./templates";
 
 // Lil' bag o' utilities:
 const filters = {
@@ -22,6 +23,7 @@ const filters = {
 
 };
 
+// Couple 'o derived utilities:
 Object.assign(filters, {
 	formatInteger: value => filters.formatNumber(value, "integer"),
 	formatFloat:   value => filters.formatNumber(value, "float"),
@@ -33,3 +35,4 @@ const env = vento();
 Object.assign(env.filters, filters);
 
 export default env;
+export const renderTemplate = async (path, context) => (await env.run(`${TEMPLATES_DIR}/${path}`, context)).content;

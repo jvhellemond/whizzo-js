@@ -1,5 +1,7 @@
-# Update dependencies
+# WhizzoJS©
+
+## Update Deno dependencies
 
 ```sh
-deno run -A https://github.com/hayd/deno-udd ./build.js
+deno run -A https://deno.land/x/nudd@v0.2.13/cli.ts update ./deno/**/*.js
 ```
